@@ -2,21 +2,29 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 
-// Vertex Shader Source Code
-const char* vertexShaderSource = "#version 330 core\n"
-"layout (location = 0) in vec3 aPos;\n"
-"void main()\n"
-"{\n"
-"	gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-"}\0";
+#include "shaderClass.h"
+#include "VAO.h"
+#include "VBO.h"
+#include "EBO.h"
 
-// Fragment Shader Source Code
-const char* fragmentShaderSource = "#version 330 core\n"
-"out vec4 FragColor;\n"
-"void main()\n"
-"{\n"
-"	FragColor = vec4(0.8f, 0.3f, 0.02f, 1.0f);\n"
-"}\0";
+
+// Vertices coordinates
+GLfloat vertices[] = {
+	-0.5f, -0.5f * float(sqrt(3)) / 3, 0.0f, // Lower left corner
+	0.5f, -0.5f * float(sqrt(3)) / 3, 0.0f, // Lower right corner
+	0.0f, 0.5f * float(sqrt(3)) * 2 / 3, 0.0f, // Upper Corner
+	-0.5f / 2, 0.5f * float(sqrt(3)) / 6, 0.0f, // Inner Left
+	0.5f / 2, 0.5f * float(sqrt(3)) / 6, 0.0f, // Inner Right
+	0.0f, -0.5f * float(sqrt(3)) / 3, 0.0f // Inner Down
+};
+
+GLuint indices[] =
+{
+	0, 3, 5,	// Lower Left Triangle
+	3, 2, 4,	// Lower Right Triangle
+	5, 4, 1		// Upper Triangle
+};
+
 
 // Main
 int main(void) {
@@ -43,97 +51,30 @@ int main(void) {
 
 	glViewport(0, 0, 800, 800); // Area of window we want OpenGL to render in
 
-	// Create Vertex Shader Object and get reference
-	GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
-	// Attach Vertex Shader source to the Vertex Shader Object
-	glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
-	// Compile the Vertex Shader into machine code
-	glCompileShader(vertexShader);
+	Shader shaderProgram("default.vert", "default.frag");
 
-	// Create Fragment Shader Object and get reference
-	GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-	// Attach Fragment Shader source to the Vertex Shader Object
-	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
-	// Compile the Fragment Shader into machine code
-	glCompileShader(fragmentShader);
+	VAO VAO1;
+	VAO1.Bind();
 
-	// Create Shader Program Object and get its reference
-	GLuint shaderProgram = glCreateProgram();
-	// Attach the Vertex and Fragment Shaders to the Shader Program
-	glAttachShader(shaderProgram, vertexShader);
-	glAttachShader(shaderProgram, fragmentShader);
+	VBO VBO1(vertices, sizeof(vertices));
+	EBO EBO1(indices, sizeof(indices));
 
-	// Link all the shaders into the Shader Program
-	glLinkProgram(shaderProgram);
-
-	// Delete the Vertex and Fragment Shader Objects
-	glDeleteShader(vertexShader);
-	glDeleteShader(fragmentShader);
-
-	// Vertices coordinates
-	GLfloat vertices[] = {
-		-0.5f, -0.5f * float(sqrt(3)) / 3, 0.0f, // Lower left corner
-		0.5f, -0.5f * float(sqrt(3)) / 3, 0.0f, // Lower right corner
-		0.0f, 0.5f * float(sqrt(3)) * 2 / 3, 0.0f, // Upper Corner
-		-0.5f / 2, 0.5f * float(sqrt(3)) / 6, 0.0f, // Inner Left
-		0.5f / 2, 0.5f * float(sqrt(3)) / 6, 0.0f, // Inner Right
-		0.0f, -0.5f * float(sqrt(3)) / 3, 0.0f // Inner Down
-	};
-	
-	GLuint indices[] =
-	{
-		0, 3, 5,	// Lower Left Triangle
-		3, 2, 4,	// Lower Right Triangle
-		5, 4, 1		// Upper Triangle
-	};
-
-	// Create reference containers for Vertex Array Object, Vertex Buffer Object, and Element Buffer Object
-	GLuint VAO, VBO, EBO;
-
-	// Generate the VAO and VBO with only 1 object each
-	glGenVertexArrays(1, &VAO);
-	glGenBuffers(1, &VBO);
-	glGenBuffers(1, &EBO);
-	
-	// Make the VAO the current Vertex Array Object by binding it
-	glBindVertexArray(VAO);
-
-	// Bind the VBO specifying it is a GL_ARRAY_BUFFER
-	glBindBuffer(GL_ARRAY_BUFFER, VBO); 
-	// Introduce the vertices into the VBO
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-
-	// Configure the Vertex Attribute so that OpenGL knows how to read the VBO
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-	// Enable the VertexAttribute so that OpenGL knows to use it
-	glEnableVertexAttribArray(0);
-
-	// Bind both the VAO and VBO to 0 so that we don't accidentally modify VAO and VBO
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindVertexArray(0);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-
-
-
-
-
-	glClearColor(0.07f, 0.13f, 0.17f, 1.0f); // Red, Green, Blue, Transparency
-	glClear(GL_COLOR_BUFFER_BIT);
-	glfwSwapBuffers(window);
-
+	VAO1.LinkVBO(VBO1, 0);
+	VAO1.Unbind();
+	VBO1.Unbind();
+	EBO1.Unbind();
 
 	// Run loop while window is open
 	while (!glfwWindowShouldClose(window)) { 
 		glClearColor(0.07f, 0.13f, 0.17f, 1.0f); // Red, Green, Blue, Transparency
 
 		glClear(GL_COLOR_BUFFER_BIT);
+
 		// Tell OpenGL which Shader Program we want to use
-		glUseProgram(shaderProgram);
+		shaderProgram.Activate();
+
 		// Bind the VAO so OpenGL knows to use it
-		glBindVertexArray(VAO);
+		VAO1.Bind();
 		// Draw the triangle using GL_TRIANGLES primitive
 		glDrawElements(GL_TRIANGLES, 9, GL_UNSIGNED_INT, 0);
 
@@ -143,10 +84,10 @@ int main(void) {
 		glfwPollEvents(); // Process events while window is open
 	}
 
-	glDeleteVertexArrays(1, &VAO);
-	glDeleteBuffers(1, &VBO);
-	glDeleteBuffers(1, &EBO);
-	glDeleteProgram(shaderProgram);
+	VAO1.Delete();
+	VBO1.Delete();
+	EBO1.Delete();
+	shaderProgram.Delete();
 
 	glfwDestroyWindow(window); // Delete window
 

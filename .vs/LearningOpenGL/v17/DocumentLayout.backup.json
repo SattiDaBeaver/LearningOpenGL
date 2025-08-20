@@ -5,6 +5,18 @@
     {
       "AbsoluteMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|C:\\Projects\\LearningOpenGL\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|solutionrelative:main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|C:\\Projects\\LearningOpenGL\\shaderClass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|solutionrelative:shaderClass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|C:\\Projects\\LearningOpenGL\\default.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|solutionrelative:default.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|C:\\Projects\\LearningOpenGL\\default.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D5C41C55-4652-4BAB-AD9E-17C442380D92}|LearningOpenGL.vcxproj|solutionrelative:default.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,17 +26,56 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "shaderClass.cpp",
+              "DocumentMoniker": "C:\\Projects\\LearningOpenGL\\shaderClass.cpp",
+              "RelativeDocumentMoniker": "shaderClass.cpp",
+              "ToolTip": "C:\\Projects\\LearningOpenGL\\shaderClass.cpp",
+              "RelativeToolTip": "shaderClass.cpp",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAABAAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-08-20T03:02:25.617Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "default.frag",
+              "DocumentMoniker": "C:\\Projects\\LearningOpenGL\\default.frag",
+              "RelativeDocumentMoniker": "default.frag",
+              "ToolTip": "C:\\Projects\\LearningOpenGL\\default.frag",
+              "RelativeToolTip": "default.frag",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-08-20T02:13:33.499Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "default.vert",
+              "DocumentMoniker": "C:\\Projects\\LearningOpenGL\\default.vert",
+              "RelativeDocumentMoniker": "default.vert",
+              "ToolTip": "C:\\Projects\\LearningOpenGL\\default.vert",
+              "RelativeToolTip": "default.vert",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-08-20T02:12:29.616Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "main.cpp",
               "DocumentMoniker": "C:\\Projects\\LearningOpenGL\\main.cpp",
               "RelativeDocumentMoniker": "main.cpp",
-              "ToolTip": "C:\\Projects\\LearningOpenGL\\main.cpp",
-              "RelativeToolTip": "main.cpp",
-              "ViewState": "AgIAAG8AAAAAAAAAAAAAAIcAAAAZAAAAAAAAAA==",
+              "ToolTip": "C:\\Projects\\LearningOpenGL\\main.cpp*",
+              "RelativeToolTip": "main.cpp*",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAEcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-08-19T22:32:27.531Z",
               "EditorCaption": ""
